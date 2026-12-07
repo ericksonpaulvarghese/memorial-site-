@@ -1,0 +1,82 @@
+import type { Child } from 'hono/jsx'
+import type { User } from '../lib'
+
+type Props = {
+  brand: string
+  title?: string
+  description?: string
+  user?: User | null
+  noindex?: boolean
+  ogImage?: string
+  children: Child
+}
+
+export function Layout({ brand, title, description, user, noindex, ogImage, children }: Props) {
+  const fullTitle = title ? `${title} · ${brand}` : `${brand} · Memory pages for the people we love`
+  return (
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description ?? 'A lasting memory page for your loved one, opened by a QR code on a plaque, photo frame or card. For every faith.'} />
+        {noindex && <meta name="robots" content="noindex, nofollow" />}
+        <meta property="og:title" content={fullTitle} />
+        {description && <meta property="og:description" content={description} />}
+        {ogImage && <meta property="og:image" content={ogImage} />}
+        <meta name="theme-color" content="#0C1B16" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
+        <link rel="stylesheet" href="/static/app.css" />
+      </head>
+      <body>
+        <header class="nav">
+          <div class="wrap">
+            <a class="brand" href="/">
+              <span class="dot"></span>
+              {brand}
+            </a>
+            <nav>
+              <a class="hide-sm" href="/#how">How it works</a>
+              <a class="hide-sm" href="/#samples">Samples</a>
+              <a class="hide-sm" href="/#pricing">Pricing</a>
+              {user ? (
+                <a href={user.role === 'admin' ? '/admin' : '/dashboard'}>My account</a>
+              ) : (
+                <a href="/login">Family login</a>
+              )}
+            </nav>
+          </div>
+        </header>
+        <main>{children}</main>
+        <footer>
+          <div class="wrap">
+            <p>
+              <a href="/order">Order</a>
+              <a href="/#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
+              <a href="/login">Family login</a>
+            </p>
+            <p>
+              © {new Date().getUTCFullYear()} {brand}. Memory pages for every faith.
+            </p>
+          </div>
+        </footer>
+      </body>
+    </html>
+  )
+}
+
+export function Flash({ msg, err }: { msg?: string | null; err?: string | null }) {
+  return (
+    <>
+      {msg && <div class="flash">{msg}</div>}
+      {err && <div class="flash err">{err}</div>}
+    </>
+  )
+}

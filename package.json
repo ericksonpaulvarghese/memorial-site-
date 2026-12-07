@@ -1,0 +1,22 @@
+{
+  "name": "memorial-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply memorial-db --local",
+    "db:remote": "wrangler d1 migrations apply memorial-db --remote",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "hono": "^4",
+    "qrcode-svg": "^1.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}

@@ -1,0 +1,20 @@
+name = "memorial-site"
+main = "src/index.tsx"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Brand name is a placeholder until Erickson picks one.
+[vars]
+BRAND_NAME = "[Brand]"
+WHATSAPP_NUMBER = "919999999999"
+SITE_URL = "http://localhost:8787"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "memorial-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "memorial-photos"
