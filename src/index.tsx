@@ -54,7 +54,7 @@ app.use('*', async (c, next) => {
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
 })
 
-const brand = (c: Ctx) => c.env.BRAND_NAME || '[Brand]'
+const brand = (c: Ctx) => c.env.BRAND_NAME || 'Forever'
 const origin = (c: Ctx) => (c.env.SITE_URL && !c.env.SITE_URL.includes('localhost') ? c.env.SITE_URL : new URL(c.req.url).origin)
 const wa = (c: Ctx, text = 'Hi, I would like to know about memory pages.') => `https://wa.me/${c.env.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 const page = (c: Ctx, body: any, opts: { title?: string; description?: string; noindex?: boolean; ogImage?: string } = {}) =>

@@ -1,8 +1,8 @@
-# Memorial pages website ([Brand])
+# Forever: memorial pages website
 
 Memory pages for loved ones who have passed away, opened by a QR code on a plaque, photo frame, tomb, kabar or remembrance card. Works for every faith (Hindu, Christian, Muslim, none).
 
-Brand name is a placeholder: change `BRAND_NAME` in `wrangler.toml` when chosen.
+Brand name: **Forever** (set in `BRAND_NAME` in `wrangler.toml`).
 
 ## What is in it
 
