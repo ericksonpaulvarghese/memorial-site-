@@ -7,12 +7,12 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 BRAND_NAME = "[Brand]"
 WHATSAPP_NUMBER = "919999999999"
-SITE_URL = "http://localhost:8787"
+SITE_URL = ""  # set to https://yourdomain once connected; empty = use the address the site is opened on
 
 [[d1_databases]]
 binding = "DB"
 database_name = "memorial-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "b63840e1-e842-411d-96cd-4a58fff0fed6"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
