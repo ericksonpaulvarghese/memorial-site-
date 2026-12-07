@@ -17,4 +17,4 @@ migrations_dir = "migrations"
 
 [[r2_buckets]]
 binding = "PHOTOS"
-bucket_name = "memorial-photos"
+bucket_name = "forver-photos"
