@@ -25,6 +25,7 @@ import {
   year,
 } from './lib'
 import { CSS } from './styles'
+import { ensureSchema } from './schema'
 import { Layout } from './views/layout'
 import { Home, OrderPage, PLANS, PrivacyPage, TermsPage } from './views/public'
 import { MemorialPage, PinPage, ReportPage } from './views/memorial'
@@ -48,6 +49,7 @@ const app = new Hono<AppEnv>()
 // ---------- middleware ----------
 app.use('*', async (c, next) => {
   if (c.req.method === 'POST' && !sameOrigin(c)) return c.text('Bad origin', 403)
+  if (!c.req.path.startsWith('/static/')) await ensureSchema(c.env.DB)
   c.set('user', await loadUser(c))
   await next()
   c.header('X-Content-Type-Options', 'nosniff')
@@ -618,6 +620,15 @@ app.post('/admin/reports/:id/resolve', async (c) => {
   if (u instanceof Response) return u
   await c.env.DB.prepare('UPDATE reports SET resolved=1 WHERE id=?').bind(Number(c.req.param('id'))).run()
   return c.redirect('/admin/reports')
+})
+
+app.onError((err, c) => {
+  console.error('Request failed', c.req.method, c.req.path, err)
+  const hint = !c.env.DB ? 'The database is not connected (DB binding missing).' : !c.env.PHOTOS ? 'Photo storage is not connected (PHOTOS binding missing).' : ''
+  return c.html(
+    `<!doctype html><meta name="viewport" content="width=device-width"><body style="font-family:system-ui;background:#F5F2EA;color:#0C1B16;padding:40px"><h1>Something went wrong</h1><p>Please try again in a minute.</p><p style="color:#5B6B63;font-size:14px">${hint} Ref: ${new Date().toISOString()}</p></body>`,
+    500
+  )
 })
 
 app.notFound((c) =>
