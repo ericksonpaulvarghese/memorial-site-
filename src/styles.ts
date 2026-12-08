@@ -25,7 +25,7 @@ h1{font-size:clamp(2.2rem,6vw,3.6rem)} h2{font-size:clamp(1.7rem,4vw,2.4rem)} h3
 .nav{background:var(--ink);color:var(--cream);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--ink-3)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
 .brand{font-family:var(--serif);font-size:1.6rem;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:8px}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.brand .mark{display:inline-flex;width:38px;height:38px}.brand .mark svg{width:38px;height:38px}
 .nav nav{margin-left:auto;display:flex;gap:18px;align-items:center}
 .nav nav a{color:var(--cream);text-decoration:none;font-size:.95rem;opacity:.85}
 .nav nav a:hover{opacity:1}
@@ -67,6 +67,7 @@ ul.ticks li:before{content:'✓';position:absolute;left:0;color:var(--emerald);f
 /* footer */
 footer{background:var(--ink);color:#A8B8B0;padding:40px 0;font-size:.9rem}
 footer a{color:var(--cream);margin-right:16px}
+footer .powered a{display:inline-flex;align-items:center;gap:8px;color:#A8B8B0;text-decoration:none;font-size:.85rem;letter-spacing:.04em}footer .powered b{color:var(--cream);letter-spacing:.08em}footer .powered a:hover b{color:var(--mint)}
 
 /* forms */
 form.stack{display:grid;gap:14px}

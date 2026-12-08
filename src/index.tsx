@@ -26,6 +26,7 @@ import {
 } from './lib'
 import { CSS } from './styles'
 import { ensureSchema } from './schema'
+import { FAVICON_SVG, APPLE_ICON_B64 } from './brand'
 import { Layout } from './views/layout'
 import { Home, OrderPage, PLANS, PrivacyPage, TermsPage } from './views/public'
 import { MemorialPage, PinPage, ReportPage } from './views/memorial'
@@ -107,6 +108,12 @@ async function uniqueSlug(c: Ctx, name: string) {
 
 // ---------- static ----------
 app.get('/static/app.css', (c) => c.body(CSS, 200, { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }))
+app.get('/favicon.svg', (c) => c.body(FAVICON_SVG, 200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' }))
+app.get('/favicon.ico', (c) => c.redirect('/favicon.svg', 301))
+app.get('/apple-touch-icon.png', (c) => {
+  const bin = Uint8Array.from(atob(APPLE_ICON_B64), (ch) => ch.charCodeAt(0))
+  return c.body(bin, 200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' })
+})
 app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /dashboard\nDisallow: /admin\n'))
 app.get('/media/*', async (c) => {
   const key = c.req.path.slice('/media/'.length)

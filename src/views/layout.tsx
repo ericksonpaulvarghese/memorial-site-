@@ -1,5 +1,6 @@
 import type { Child } from 'hono/jsx'
 import type { User } from '../lib'
+import { NAV_MARK, ZELFX_MARK } from '../brand'
 
 type Props = {
   brand: string
@@ -31,13 +32,15 @@ export function Layout({ brand, title, description, user, noindex, ogImage, chil
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="stylesheet" href="/static/app.css" />
       </head>
       <body>
         <header class="nav">
           <div class="wrap">
             <a class="brand" href="/">
-              <span class="dot"></span>
+              <span class="mark" dangerouslySetInnerHTML={{ __html: NAV_MARK }} />
               {brand}
             </a>
             <nav>
@@ -64,6 +67,12 @@ export function Layout({ brand, title, description, user, noindex, ogImage, chil
             </p>
             <p>
               © {new Date().getUTCFullYear()} {brand}. Memory pages for every faith.
+            </p>
+            <p class="powered">
+              <a href="https://zelfx.in" target="_blank" rel="noopener">
+                <span dangerouslySetInnerHTML={{ __html: ZELFX_MARK }} />
+                Powered by <b>ZELFX</b>
+              </a>
             </p>
           </div>
         </footer>
