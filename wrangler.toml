@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 BRAND_NAME = "Forever"
 WHATSAPP_NUMBER = "917902278180"
-SITE_URL = ""  # set to https://yourdomain once connected; empty = use the address the site is opened on
+SITE_URL = "https://myforeverpages.com"
 
 [[d1_databases]]
 binding = "DB"

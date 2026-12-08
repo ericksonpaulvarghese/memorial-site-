@@ -35,7 +35,7 @@ Note: turning on R2 asks for a card on the Cloudflare account, but nothing is ch
    npx wrangler r2 bucket create forever-photos
    npx wrangler d1 migrations apply memorial-db --remote
    ```
-3. In `wrangler.toml` set `BRAND_NAME`, `WHATSAPP_NUMBER` (country code, no +) and `SITE_URL` (e.g. `https://yourbrand.in`).
+3. In `wrangler.toml` set `BRAND_NAME`, `WHATSAPP_NUMBER` (country code, no +) and `SITE_URL` (now `https://myforeverpages.com`).
 4. Deploy: `npx wrangler deploy`. It prints a free `*.workers.dev` address that works at once.
 5. Open `<address>/setup` once and create your admin account. This page switches itself off after the first user.
 
