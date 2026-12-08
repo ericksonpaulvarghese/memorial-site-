@@ -320,7 +320,7 @@ export function Editor({
           <>
             <div class="card" style="margin-bottom:18px">
               <h3>Add photos</h3>
-              <form class="stack" method="post" action={`${base}/photos`} enctype="multipart/form-data">
+              <form class="stack" id="photo-form" method="post" action={`${base}/photos`} enctype="multipart/form-data">
                 <label>
                   Photos <span class="hint">JPG, PNG or WebP, up to 8 MB each. Select several at once.</span>
                   <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required />
@@ -332,8 +332,9 @@ export function Editor({
                 <label class="check">
                   <input type="checkbox" name="as_portrait" value="1" /> Use the first photo as the main portrait
                 </label>
-                <button class="btn dark">Upload</button>
+                <button class="btn dark" id="photo-btn">Upload</button>
               </form>
+              <script dangerouslySetInnerHTML={{ __html: PHOTO_SCRIPT }} />
             </div>
             {photos.length === 0 ? (
               <p class="muted">No photos yet.</p>
@@ -807,3 +808,35 @@ export function AdminReports({ reports }: { reports: Report[] }) {
     </table>
   )
 }
+
+// Shrinks photos in the browser before upload (max 2000px JPEG). This also turns iPhone HEIC
+// photos into JPEG where the browser can read them, and keeps big phone photos under the size limit.
+const PHOTO_SCRIPT = `
+(function(){
+  var form = document.getElementById('photo-form'); if (!form) return;
+  var btn = document.getElementById('photo-btn');
+  function shrink(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file); var img = new Image();
+      img.onload = function(){
+        var max = 2000, w = img.naturalWidth, h = img.naturalHeight, r = Math.min(1, max / Math.max(w, h));
+        var cv = document.createElement('canvas'); cv.width = Math.round(w * r); cv.height = Math.round(h * r);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+        cv.toBlob(function(b){ resolve(b ? new File([b], (file.name || 'photo').replace(/\\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+  form.addEventListener('submit', function(e){
+    var input = form.querySelector('input[type=file]'); if (!input || !input.files.length || !window.fetch) return;
+    e.preventDefault(); btn.disabled = true; btn.textContent = 'Uploading...';
+    Promise.all([].slice.call(input.files).map(shrink)).then(function(files){
+      var fd = new FormData(form); fd.delete('photos');
+      files.forEach(function(f){ fd.append('photos', f, f.name); });
+      return fetch(form.action, { method: 'POST', body: fd, credentials: 'same-origin' });
+    }).then(function(res){ window.location.href = res.url; })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Upload'; form.submit(); });
+  });
+})();
+`

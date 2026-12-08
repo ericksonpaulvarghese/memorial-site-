@@ -397,7 +397,14 @@ app.post('/dashboard/m/:id/messages/:mid/:action', async (c) => {
 })
 
 const MAX_PHOTO = 8 * 1024 * 1024
-const PHOTO_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+const PHOTO_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/pjpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+/** Detect the real image type from the first bytes, since phones sometimes send an empty or wrong type. */
+function sniffImage(b: Uint8Array): string | null {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg'
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png'
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp'
+  return null
+}
 app.post('/dashboard/m/:id/photos', async (c) => {
   const r = await editableMemorial(c)
   if (r instanceof Response) return r
@@ -409,17 +416,27 @@ app.post('/dashboard/m/:id/photos', async (c) => {
   let first: string | null = null
   let skipped = 0
   for (const file of files.slice(0, 20)) {
-    const ext = PHOTO_TYPES[file.type]
-    if (!ext || file.size > MAX_PHOTO) {
+    if (file.size > MAX_PHOTO) {
       skipped++
       continue
     }
-    const key = `m${m.id}/${randomToken(12)}.${ext}`
-    await c.env.PHOTOS.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type } })
+    const buf = await file.arrayBuffer()
+    const type = sniffImage(new Uint8Array(buf.slice(0, 16))) ?? (PHOTO_TYPES[file.type] ? 'image/jpeg' : null)
+    if (!type) {
+      console.warn('Skipped photo with unsupported type', file.type, file.name, file.size)
+      skipped++
+      continue
+    }
+    const key = `m${m.id}/${randomToken(12)}.${PHOTO_TYPES[type]}`
+    await c.env.PHOTOS.put(key, buf, { httpMetadata: { contentType: type } })
     await c.env.DB.prepare('INSERT INTO photos (memorial_id, r2_key, caption, sort) VALUES (?,?,?,?)').bind(m.id, key, str(f.caption, 200) || null, Date.now() % 1e9).run()
     first ??= key
   }
   if (first && (f.as_portrait || !m.photo_key)) await c.env.DB.prepare('UPDATE memorials SET photo_key=? WHERE id=?').bind(first, m.id).run()
+  if (!first) {
+    const why = files.length === 0 ? 'No photo was received. Please choose a photo and try again.' : 'The photo could not be used. Please use a JPG, PNG or WebP photo under 8 MB (iPhone HEIC photos are converted automatically in most browsers).'
+    return c.redirect(`/dashboard/m/${m.id}?tab=photos&err=${encodeURIComponent(why)}`)
+  }
   const msg = skipped ? `Uploaded. ${skipped} file(s) skipped (only JPG/PNG/WebP up to 8 MB).` : 'Uploaded'
   return c.redirect(`/dashboard/m/${m.id}?tab=photos&flash=${encodeURIComponent(msg)}`)
 })
