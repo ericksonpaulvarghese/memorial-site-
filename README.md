@@ -32,7 +32,7 @@ Note: turning on R2 asks for a card on the Cloudflare account, but nothing is ch
    npm install
    npx wrangler login
    npx wrangler d1 create memorial-db        # copy the database_id it prints into wrangler.toml
-   npx wrangler r2 bucket create forver-photos
+   npx wrangler r2 bucket create forever-photos
    npx wrangler d1 migrations apply memorial-db --remote
    ```
 3. In `wrangler.toml` set `BRAND_NAME`, `WHATSAPP_NUMBER` (country code, no +) and `SITE_URL` (e.g. `https://yourbrand.in`).
