@@ -132,6 +132,7 @@ table.list tr:last-child td{border-bottom:0}
 .thumbs img{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%}
 .qr-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;max-width:360px;margin:0 auto}
 .qr-card svg{width:220px;height:220px;margin:12px auto}
+.qr-card .qr-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.25rem;color:var(--ink)}.qr-card .qr-brand svg{width:30px;height:30px;margin:0}.qr-card .qr-brand small{font-family:var(--sans,inherit);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#5B6B63}
 @media(max-width:720px){table.list{display:block;overflow-x:auto}}
 @media print{.nav,footer,.no-print{display:none!important}body{background:#fff}}
 `

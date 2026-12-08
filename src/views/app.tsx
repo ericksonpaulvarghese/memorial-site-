@@ -1,5 +1,6 @@
 import { FAITHS, fmtDate, parseJSON, type Memorial, type User } from '../lib'
 import { Flash } from './layout'
+import { LIGHT_MARK } from '../brand'
 
 type Msg = { id: number; author_name: string; relation: string | null; body: string; status: string; created_at: string; memorial_id?: number; full_name?: string; slug?: string }
 type Photo = { id: number; r2_key: string; caption: string | null }
@@ -441,6 +442,11 @@ export function Editor({
               <div style="font-family:var(--serif);font-size:1.6rem">{m.full_name}</div>
               <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
               <div class="small muted">{url.replace(/^https?:\/\//, '')}</div>
+              <div class="qr-brand">
+                <span dangerouslySetInnerHTML={{ __html: LIGHT_MARK }} />
+                <span>forever</span>
+                <small>by ZELFX</small>
+              </div>
             </div>
             <div class="card no-print">
               <h3>Use this QR code</h3>

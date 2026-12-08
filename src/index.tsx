@@ -26,7 +26,7 @@ import {
 } from './lib'
 import { CSS } from './styles'
 import { ensureSchema } from './schema'
-import { FAVICON_SVG, APPLE_ICON_B64 } from './brand'
+import { FAVICON_SVG, APPLE_ICON_B64, OG_JPG_B64 } from './brand'
 import { Layout } from './views/layout'
 import { Home, OrderPage, PLANS, PrivacyPage, TermsPage } from './views/public'
 import { MemorialPage, PinPage, ReportPage } from './views/memorial'
@@ -62,7 +62,7 @@ const origin = (c: Ctx) => (c.env.SITE_URL && !c.env.SITE_URL.includes('localhos
 const wa = (c: Ctx, text = 'Hi, I would like to know about memory pages.') => `https://wa.me/${c.env.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 const page = (c: Ctx, body: any, opts: { title?: string; description?: string; noindex?: boolean; ogImage?: string } = {}) =>
   c.html(
-    <Layout brand={brand(c)} user={c.get('user')} {...opts}>
+    <Layout brand={brand(c)} user={c.get('user')} {...opts} ogImage={opts.ogImage ?? `${origin(c)}/og.jpg`}>
       {body}
     </Layout>
   )
@@ -113,6 +113,10 @@ app.get('/favicon.ico', (c) => c.redirect('/favicon.svg', 301))
 app.get('/apple-touch-icon.png', (c) => {
   const bin = Uint8Array.from(atob(APPLE_ICON_B64), (ch) => ch.charCodeAt(0))
   return c.body(bin, 200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' })
+})
+app.get('/og.jpg', (c) => {
+  const bin = Uint8Array.from(atob(OG_JPG_B64), (ch) => ch.charCodeAt(0))
+  return c.body(bin, 200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' })
 })
 app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /dashboard\nDisallow: /admin\n'))
 app.get('/media/*', async (c) => {
@@ -650,7 +654,7 @@ app.onError((err, c) => {
   console.error('Request failed', c.req.method, c.req.path, err)
   const hint = !c.env.DB ? 'The database is not connected (DB binding missing).' : !c.env.PHOTOS ? 'Photo storage is not connected (PHOTOS binding missing).' : ''
   return c.html(
-    `<!doctype html><meta name="viewport" content="width=device-width"><body style="font-family:system-ui;background:#F5F2EA;color:#0C1B16;padding:40px"><h1>Something went wrong</h1><p>Please try again in a minute.</p><p style="color:#5B6B63;font-size:14px">${hint} Ref: ${new Date().toISOString()}</p></body>`,
+    `<!doctype html><meta name="viewport" content="width=device-width"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><body style="font-family:system-ui;background:#F5F2EA;color:#0C1B16;padding:40px"><h1>Something went wrong</h1><p>Please try again in a minute.</p><p style="color:#5B6B63;font-size:14px">${hint} Ref: ${new Date().toISOString()}</p></body>`,
     500
   )
 })

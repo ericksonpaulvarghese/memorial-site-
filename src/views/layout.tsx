@@ -24,7 +24,10 @@ export function Layout({ brand, title, description, user, noindex, ogImage, chil
         {noindex && <meta name="robots" content="noindex, nofollow" />}
         <meta property="og:title" content={fullTitle} />
         {description && <meta property="og:description" content={description} />}
+        <meta property="og:site_name" content={brand} />
+        <meta property="og:type" content="website" />
         {ogImage && <meta property="og:image" content={ogImage} />}
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="theme-color" content="#0C1B16" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
