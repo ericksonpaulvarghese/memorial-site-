@@ -24,3 +24,6 @@ bucket_name = "forever-photos"
 type = "Text"
 globs = ["**/*.sql"]
 fallthrough = true
+
+[observability]
+enabled = true
