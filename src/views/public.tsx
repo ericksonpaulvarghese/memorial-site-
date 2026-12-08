@@ -42,7 +42,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
           </p>
           <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
             <a class="btn" href="/order">
-              Create a memory page
+              Order a memory page
             </a>
             <a class="btn ghost" href="#samples">
               See a sample
@@ -142,7 +142,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
                   ))}
                 </ul>
                 <a class={`btn ${p.featured ? '' : 'dark'}`} href={`/order?plan=${p.id}`}>
-                  Choose
+                  Order this
                 </a>
               </div>
             ))}
@@ -180,7 +180,7 @@ export function OrderPage({ plan, ok, err, wa }: { plan?: string; ok?: boolean; 
     <section class="section">
       <div class="wrap narrow">
         <div class="eyebrow">Order</div>
-        <h1>Create a memory page</h1>
+        <h1>Order a memory page</h1>
         {ok ? (
           <>
             <Flash msg="Thank you. We will call or WhatsApp you within one day." />
@@ -192,7 +192,7 @@ export function OrderPage({ plan, ok, err, wa }: { plan?: string; ok?: boolean; 
           </>
         ) : (
           <>
-            <p class="muted">Tell us a little. We will contact you on WhatsApp to collect photos and memories. Pay only after you see the page.</p>
+            <p class="muted">Tell us a little. We will contact you on WhatsApp, set up the page for you and send you a family login to manage it. Pay only after you see the page.</p>
             <Flash err={err} />
             <form class="stack" method="post" action="/order">
               <div class="row">
