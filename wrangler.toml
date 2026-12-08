@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 # Brand name
 [vars]
 BRAND_NAME = "Forever"
-WHATSAPP_NUMBER = "919999999999"
+WHATSAPP_NUMBER = "917902278180"
 SITE_URL = ""  # set to https://yourdomain once connected; empty = use the address the site is opened on
 
 [[d1_databases]]
