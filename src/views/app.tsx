@@ -107,7 +107,17 @@ export function Dashboard({ user, memorials, flash }: { user: User; memorials: (
       <div class="wrap">
         <AppHead title="My memory pages" user={user} right={user.role === 'admin' ? <a class="btn small dark" href="/admin">Admin</a> : null} />
         <Flash msg={flash} />
-        {memorials.length === 0 && <div class="card">No pages yet. We will add your page here once it is ready.</div>}
+        {memorials.length === 0 && (
+          <div class="card">
+            <h3>No memory page linked to your login yet</h3>
+            <p class="muted">Pages are created by the {user.role === 'admin' ? 'admin (you)' : 'Forever team'} and then linked to your login. Once that is done, your page appears here and you can add the story, photos and approve messages.</p>
+            {user.role === 'admin' ? (
+              <a class="btn dark" href="/admin/memorials">Create a page</a>
+            ) : (
+              <p class="small muted">Waiting for your page? Message us on WhatsApp.</p>
+            )}
+          </div>
+        )}
         <div class="grid g2">
           {memorials.map((m) => (
             <div class="card">
