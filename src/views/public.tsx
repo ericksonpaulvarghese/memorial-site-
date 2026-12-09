@@ -37,6 +37,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
             <br />
             for the generations to come.
           </h1>
+          <p class="hero-tagline">Their story, kept forever.</p>
           <p class="lead">
             A lasting memory page for your loved one: their life story, photos, voice and the dates the family remembers. Anyone can open it by scanning a QR code on a photo frame, tomb, kabar or remembrance card.
           </p>

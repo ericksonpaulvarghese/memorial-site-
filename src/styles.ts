@@ -25,6 +25,7 @@ h1{font-size:clamp(2.2rem,6vw,3.6rem)} h2{font-size:clamp(1.7rem,4vw,2.4rem)} h3
 .nav{background:var(--ink);color:var(--cream);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--ink-3)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
 .brand{font-family:var(--serif);font-size:1.6rem;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand-text{display:flex;flex-direction:column;line-height:1}.brand-text small{font-family:var(--sans);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#A8B8B0;margin-top:3px}
 .brand .mark{display:inline-flex;width:38px;height:38px}.brand .mark svg{width:38px;height:38px}
 .nav nav{margin-left:auto;display:flex;gap:18px;align-items:center}
 .nav nav a{color:var(--cream);text-decoration:none;font-size:.95rem;opacity:.85}
@@ -45,6 +46,7 @@ h1{font-size:clamp(2.2rem,6vw,3.6rem)} h2{font-size:clamp(1.7rem,4vw,2.4rem)} h3
 .dark .muted{color:#A8B8B0}
 .hero{padding:80px 0 90px;position:relative;overflow:hidden}
 .hero:after{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,183,.18),transparent 70%)}
+.hero .hero-tagline{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--mint);margin:-.2em 0 .7em}
 .hero p.lead{font-size:1.2rem;max-width:560px;color:#C9D6CF}
 .section{padding:70px 0}
 .grid{display:grid;gap:20px}
