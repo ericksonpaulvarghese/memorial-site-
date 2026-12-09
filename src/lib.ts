@@ -7,6 +7,12 @@ export type Env = {
   BRAND_NAME: string
   WHATSAPP_NUMBER: string
   SITE_URL: string
+  /** Cloudflare send_email binding for admin alerts */
+  EMAIL?: SendEmail
+  /** Optional: who gets alerts (comma separated). Default: the admin account email(s). */
+  ADMIN_EMAIL?: string
+  /** Optional: sender, e.g. "Forever <alerts@myforeverpages.com>" once the domain is verified in Resend */
+  NOTIFY_FROM?: string
 }
 
 export type User = {

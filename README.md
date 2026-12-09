@@ -39,6 +39,22 @@ Note: turning on R2 asks for a card on the Cloudflare account, but nothing is ch
 4. Deploy: `npx wrangler deploy`. It prints a free `*.workers.dev` address that works at once.
 5. Open `<address>/setup` once and create your admin account. This page switches itself off after the first user.
 
+## Email alerts to the admin
+
+Every new **order**, **visitor message** on a memory page (sample pages excluded) and **report** sends an email to the admin with the details and a link to log in and review it. Nothing is approved from the email; it is only an alert.
+
+It uses Cloudflare's own email sending (the `[[send_email]]` binding in `wrangler.toml`): free, no extra account or API key. One-time setup in the Cloudflare dashboard:
+
+1. Open the `myforeverpages.com` domain → **Email** → **Email Routing** → **Get started / Enable**, and let it add its DNS records.
+2. **Destination addresses** → **Add** your admin account's email → open the verification email in that inbox and click the link.
+
+That is all. Alerts come from `alerts@myforeverpages.com` and go to the admin account email(s) on the site. Optional settings (Workers → memorial-site → Settings → Variables):
+
+- `ADMIN_EMAIL`: send to other address(es) instead, comma separated. Each must be verified as in step 2 (the Workers Free plan only sends to verified addresses).
+- `NOTIFY_FROM`: a different sender address on the domain.
+
+If something is not set up, the site works as before and the error shows in the Worker logs.
+
 ## Domain
 
 1. Buy the domain (Cloudflare Registrar sells .com at cost; for .in use any registrar such as GoDaddy or BigRock and point its nameservers to Cloudflare).
