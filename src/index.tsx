@@ -26,6 +26,7 @@ import {
 } from './lib'
 import { CSS } from './styles'
 import { ensureSchema } from './schema'
+import { notifyAdmin } from './notify'
 import { FAVICON_SVG, APPLE_ICON_B64, OG_JPG_B64 } from './brand'
 import { Layout } from './views/layout'
 import { Home, OrderPage, PLANS, PrivacyPage, TermsPage } from './views/public'
@@ -146,6 +147,15 @@ app.post('/order', async (c) => {
   await c.env.DB.prepare('INSERT INTO orders (name, phone, email, country, plan, deceased_name, note) VALUES (?,?,?,?,?,?,?)')
     .bind(name, phone, str(f.email, 120) || null, str(f.country, 60) || null, plan, str(f.deceased_name, 120) || null, str(f.note, 2000) || null)
     .run()
+  notifyAdmin(c, `New order from ${name}`, [
+    ['Name', name],
+    ['WhatsApp', phone],
+    ['Email', str(f.email, 120)],
+    ['Country', str(f.country, 60)],
+    ['Plan', PLANS.find((p) => p.id === plan)?.name ?? plan],
+    ['For (loved one)', str(f.deceased_name, 120)],
+    ['Note', str(f.note, 2000)],
+  ], `${origin(c)}/admin/orders`)
   return page(c, <OrderPage ok wa={wa(c, `Hi, I just placed an order for a memory page. My name is ${name}.`)} />, { title: 'Order' })
 })
 app.get('/privacy', (c) => page(c, <PrivacyPage brand={brand(c)} />, { title: 'Privacy' }))
@@ -208,6 +218,13 @@ app.post('/m/:slug/message', async (c) => {
   if (!author || body.length < 2) return renderMemorial(c, m, { err: 'Please write your name and a message.' })
   const status = m.auto_approve || canEdit(c.get('user'), m) ? 'approved' : 'pending'
   await c.env.DB.prepare('INSERT INTO messages (memorial_id, author_name, relation, body, status) VALUES (?,?,?,?,?)').bind(m.id, author, str(f.relation, 80) || null, body, status).run()
+  if (!m.is_sample) notifyAdmin(c, `New message on ${m.full_name}'s page${status === 'pending' ? ' (waiting for approval)' : ''}`, [
+    ['Page', m.full_name],
+    ['From', author],
+    ['Relation', str(f.relation, 80)],
+    ['Message', body],
+    ['Status', status === 'pending' ? 'Waiting for approval' : 'Shown on the page'],
+  ], status === 'pending' ? `${origin(c)}/admin/messages` : `${origin(c)}/m/${m.slug}#messages`)
   return c.redirect(`/m/${m.slug}?posted=1${status === 'pending' ? '&pending=1' : ''}#write`)
 })
 
@@ -221,7 +238,14 @@ app.post('/m/:slug/report', async (c) => {
   if (!m) return c.notFound()
   const f = await c.req.parseBody()
   const reason = str(f.reason, 2000)
-  if (reason && !str(f.website)) await c.env.DB.prepare('INSERT INTO reports (memorial_id, reason, contact) VALUES (?,?,?)').bind(m.id, reason, str(f.contact, 120) || null).run()
+  if (reason && !str(f.website)) {
+    await c.env.DB.prepare('INSERT INTO reports (memorial_id, reason, contact) VALUES (?,?,?)').bind(m.id, reason, str(f.contact, 120) || null).run()
+    notifyAdmin(c, `Page reported: ${m.full_name}`, [
+      ['Page', m.full_name],
+      ['Reason', reason],
+      ['Contact', str(f.contact, 120)],
+    ], `${origin(c)}/admin/reports`)
+  }
   return page(c, <ReportPage m={m} ok />, { title: 'Report', noindex: true })
 })
 

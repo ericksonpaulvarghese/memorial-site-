@@ -39,6 +39,21 @@ Note: turning on R2 asks for a card on the Cloudflare account, but nothing is ch
 4. Deploy: `npx wrangler deploy`. It prints a free `*.workers.dev` address that works at once.
 5. Open `<address>/setup` once and create your admin account. This page switches itself off after the first user.
 
+## Email alerts to the admin
+
+Every new **order**, **visitor message** on a memory page (sample pages excluded) and **report** sends an email to the admin with the details and a link to log in and review it. Nothing is approved from the email; it is only an alert.
+
+1. Sign up free at <https://resend.com/signup> **with the same email as your admin account** (free: 3,000 emails a month, 100 a day).
+2. In Resend: API Keys → Create API key (permission "Sending access") and copy it.
+3. In this folder: `npx wrangler secret put RESEND_API_KEY` and paste the key. (Or Cloudflare dashboard → Workers & Pages → memorial-site → Settings → Variables and Secrets → Add → Secret.)
+
+That is all. Emails go to the admin account email(s) on the site. Optional settings:
+
+- `ADMIN_EMAIL`: send to other address(es) instead, comma separated.
+- `NOTIFY_FROM`: until you verify `myforeverpages.com` in Resend (Domains → Add, then add its DNS records in Cloudflare), emails come from `onboarding@resend.dev` and Resend only delivers them to the email you signed up with. After verifying, set `NOTIFY_FROM = "Forever <alerts@myforeverpages.com>"` to send from your domain to any address.
+
+If the key is not set, the site works as before and sends no email.
+
 ## Domain
 
 1. Buy the domain (Cloudflare Registrar sells .com at cost; for .in use any registrar such as GoDaddy or BigRock and point its nameservers to Cloudflare).
