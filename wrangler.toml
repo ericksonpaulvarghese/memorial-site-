@@ -9,6 +9,10 @@ BRAND_NAME = "Forever"
 WHATSAPP_NUMBER = "917902278180"
 SITE_URL = "https://myforeverpages.com"
 
+# Email alerts to the admin (new orders, messages, reports). Free; see README "Email alerts".
+[[send_email]]
+name = "EMAIL"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "memorial-db"

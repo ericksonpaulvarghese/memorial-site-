@@ -3,15 +3,15 @@ import type { Ctx } from './lib'
 /**
  * Emails the admin when something new comes in on the website (order, visitor message, report).
  *
- * Uses Resend (https://resend.com, free for 3,000 emails a month). Needs the secret RESEND_API_KEY:
- *   npx wrangler secret put RESEND_API_KEY
+ * Uses Cloudflare's own email sending (the `EMAIL` send_email binding in wrangler.toml): free, no extra account or key.
  * The email goes to ADMIN_EMAIL if set, otherwise to the email of the admin account(s) on the site.
- * Sender is NOTIFY_FROM if set, otherwise Resend's test sender (only delivers to the Resend account's own email).
- * If RESEND_API_KEY is missing, nothing is sent and the site works as before.
+ * On the Workers Free plan Cloudflare only delivers to addresses verified under Email Routing → Destination addresses.
+ * Sender is NOTIFY_FROM if set, otherwise alerts@<site domain> (the domain must have Email Routing turned on).
+ * If sending fails, the error is logged and the visitor's form still works.
  */
 export function notifyAdmin(c: Ctx, subject: string, lines: [string, string | null | undefined][], link: string) {
-  const key = c.env.RESEND_API_KEY
-  if (!key) return
+  const mailer = c.env.EMAIL
+  if (!mailer) return
   const task = (async () => {
     let to = (c.env.ADMIN_EMAIL || '').split(',').map((s) => s.trim()).filter(Boolean)
     if (!to.length) {
@@ -27,18 +27,14 @@ export function notifyAdmin(c: Ctx, subject: string, lines: [string, string | nu
       `<p><b>${esc(subject)}</b></p><table cellpadding="4" style="border-collapse:collapse">` +
       rows.map(([k, v]) => `<tr><td style="color:#777;vertical-align:top">${esc(k)}</td><td style="white-space:pre-wrap">${esc(String(v))}</td></tr>`).join('') +
       `</table><p><a href="${esc(link)}">Open in ${esc(brand)} admin</a></p></div>`
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: c.env.NOTIFY_FROM || `${brand} <onboarding@resend.dev>`,
-        to,
-        subject: `[${brand}] ${subject}`,
-        text,
-        html,
-      }),
+    const host = new URL(c.env.SITE_URL || c.req.url).hostname.replace(/^www\./, '')
+    await mailer.send({
+      from: c.env.NOTIFY_FROM || { name: brand, email: `alerts@${host}` },
+      to,
+      subject: `[${brand}] ${subject}`,
+      text,
+      html,
     })
-    if (!res.ok) console.error('notifyAdmin: Resend error', res.status, await res.text())
   })().catch((e) => console.error('notifyAdmin failed', e))
   // Send in the background so the visitor never waits for the email.
   try {

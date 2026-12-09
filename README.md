@@ -43,16 +43,17 @@ Note: turning on R2 asks for a card on the Cloudflare account, but nothing is ch
 
 Every new **order**, **visitor message** on a memory page (sample pages excluded) and **report** sends an email to the admin with the details and a link to log in and review it. Nothing is approved from the email; it is only an alert.
 
-1. Sign up free at <https://resend.com/signup> **with the same email as your admin account** (free: 3,000 emails a month, 100 a day).
-2. In Resend: API Keys → Create API key (permission "Sending access") and copy it.
-3. In this folder: `npx wrangler secret put RESEND_API_KEY` and paste the key. (Or Cloudflare dashboard → Workers & Pages → memorial-site → Settings → Variables and Secrets → Add → Secret.)
+It uses Cloudflare's own email sending (the `[[send_email]]` binding in `wrangler.toml`): free, no extra account or API key. One-time setup in the Cloudflare dashboard:
 
-That is all. Emails go to the admin account email(s) on the site. Optional settings:
+1. Open the `myforeverpages.com` domain → **Email** → **Email Routing** → **Get started / Enable**, and let it add its DNS records.
+2. **Destination addresses** → **Add** your admin account's email → open the verification email in that inbox and click the link.
 
-- `ADMIN_EMAIL`: send to other address(es) instead, comma separated.
-- `NOTIFY_FROM`: until you verify `myforeverpages.com` in Resend (Domains → Add, then add its DNS records in Cloudflare), emails come from `onboarding@resend.dev` and Resend only delivers them to the email you signed up with. After verifying, set `NOTIFY_FROM = "Forever <alerts@myforeverpages.com>"` to send from your domain to any address.
+That is all. Alerts come from `alerts@myforeverpages.com` and go to the admin account email(s) on the site. Optional settings (Workers → memorial-site → Settings → Variables):
 
-If the key is not set, the site works as before and sends no email.
+- `ADMIN_EMAIL`: send to other address(es) instead, comma separated. Each must be verified as in step 2 (the Workers Free plan only sends to verified addresses).
+- `NOTIFY_FROM`: a different sender address on the domain.
+
+If something is not set up, the site works as before and the error shows in the Worker logs.
 
 ## Domain
 
