@@ -13,14 +13,14 @@ type Props = {
 }
 
 export function Layout({ brand, title, description, user, noindex, ogImage, children }: Props) {
-  const fullTitle = title ? `${title} · ${brand}` : `${brand} · Memory pages for the people we love`
+  const fullTitle = title ? `${title} · ${brand}` : `${brand} · Their story, kept forever.`
   return (
     <html lang="en">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{fullTitle}</title>
-        <meta name="description" content={description ?? 'A lasting memory page for your loved one, opened by a QR code on a plaque, photo frame or card. For every faith.'} />
+        <meta name="description" content={description ?? 'Their story, kept forever. A lasting memory page for your loved one, opened by a QR code on a plaque, photo frame or card. For every faith.'} />
         {noindex && <meta name="robots" content="noindex, nofollow" />}
         <meta property="og:title" content={fullTitle} />
         {description && <meta property="og:description" content={description} />}
@@ -44,7 +44,10 @@ export function Layout({ brand, title, description, user, noindex, ogImage, chil
           <div class="wrap">
             <a class="brand" href="/">
               <span class="mark" dangerouslySetInnerHTML={{ __html: NAV_MARK }} />
-              {brand}
+              <span class="brand-text">
+                {brand}
+                <small>Powered by ZELFX</small>
+              </span>
             </a>
             <nav>
               <a class="hide-sm" href="/#how">How it works</a>
@@ -69,7 +72,7 @@ export function Layout({ brand, title, description, user, noindex, ogImage, chil
               <a href="/login">Family login</a>
             </p>
             <p>
-              © {new Date().getUTCFullYear()} {brand}. Memory pages for every faith.
+              © {new Date().getUTCFullYear()} {brand}. Their story, kept forever.
             </p>
             <p class="powered">
               <a href="https://zelfx.in" target="_blank" rel="noopener">
