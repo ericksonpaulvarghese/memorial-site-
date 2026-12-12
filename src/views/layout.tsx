@@ -12,6 +12,9 @@ type Props = {
   children: Child
 }
 
+// On phones, tables are shown as cards; copy each column heading onto its cells so they keep their labels.
+const TABLE_LABELS = `document.querySelectorAll('table.list').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute('data-label',h[i]||'')})})})`
+
 export function Layout({ brand, title, description, user, noindex, ogImage, children }: Props) {
   const fullTitle = title ? `${title} · ${brand}` : `${brand} · Their story, kept forever.`
   return (
@@ -82,6 +85,7 @@ export function Layout({ brand, title, description, user, noindex, ogImage, chil
             </p>
           </div>
         </footer>
+        <script dangerouslySetInnerHTML={{ __html: TABLE_LABELS }} />
       </body>
     </html>
   )

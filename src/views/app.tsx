@@ -87,9 +87,9 @@ function AppHead({ title, user, right }: { title: string; user: User; right?: an
     <div class="app-head">
       <div>
         <div class="eyebrow">{user.role === 'admin' ? 'Admin' : 'Family'} · {user.name}</div>
-        <h1 style="font-size:2.4rem;margin:0">{title}</h1>
+        <h1 class="app-title">{title}</h1>
       </div>
-      <div class="actions">
+      <div class="actions head-actions">
         {right}
         <a class="btn small ghost" href="/account/password">
           Password
@@ -565,7 +565,7 @@ export function AdminOverview({ stats }: { stats: Record<string, number> }) {
     ['Open reports', String(stats.reports), '/admin/reports'],
   ]
   return (
-    <div class="grid g3">
+    <div class="grid stats">
       {items.map(([l, v, h]) => (
         <a class="card" href={h} style="text-decoration:none;color:inherit">
           <div class="stat">{v}</div>
