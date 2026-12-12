@@ -33,7 +33,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">Memory pages · QR plaques · For every faith</div>
           <h1>
-            Keep their story
+            Keep their story{' '}
             <br />
             for the generations to come.
           </h1>

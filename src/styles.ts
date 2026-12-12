@@ -148,31 +148,39 @@ details.faq[open] summary:after{content:'–'}
 details.faq p{margin:0 0 16px}
 /* phones */
 @media(max-width:640px){
-  body{font-size:16.5px}
+  body{font-size:15.5px;line-height:1.6}
+  /* the tall serif looks stretched on small screens: use the clean sans for headings */
+  h1,h2,h3,.price,.step-n,.stat,details.faq summary,.app-title{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .m-hero h1{font-family:var(--serif);font-weight:400;letter-spacing:0;font-size:2.3rem;line-height:1.1}
   .wrap{padding:0 16px}
   .section{padding:44px 0}
   .hero{padding:52px 0 60px}
   .card,.m-card{padding:18px}
-  h2{font-size:1.9rem}
-  h3{font-size:1.3rem}
-  .hero h1{font-size:2.3rem}
-  .hero p.lead{font-size:1.05rem}
-  .hero .hero-tagline{font-size:1.4rem}
+  h1{font-size:1.75rem}
+  h2{font-size:1.4rem}
+  h3{font-size:1.08rem}
+  .hero h1{font-size:1.85rem;line-height:1.2}
+  .hero h1 br{display:none}
+  .hero p.lead{font-size:1rem;line-height:1.6}
+  .hero .hero-tagline{font-size:1.3rem;margin:.2em 0 .6em}
+  .eyebrow{font-size:.7rem}
+  .m-card h2{font-size:1.25rem}
   .hero-ctas{flex-direction:column;gap:10px}
   .hero-ctas .btn{width:100%}
   .faiths{gap:8px}
   .grid{gap:12px}
   .steps .card{display:grid;grid-template-columns:44px 1fr;column-gap:6px;align-items:baseline;padding:16px}
-  .steps .step-n{font-size:2rem;grid-row:span 2;line-height:1}
+  .steps .step-n{font-size:1.5rem;grid-row:span 2;line-height:1.2;color:var(--emerald)}
   .steps h3,.why h3{margin-bottom:4px}
   .steps p,.why p{margin:0}
   .why .card{padding:16px}
   .plans .btn{width:100%}
-  .plans .price{font-size:2.2rem}
+  .plans .price{font-size:1.9rem}
   .share{flex-direction:column}
   .share .btn{width:100%}
   .share .btn.ghost{border:0;min-height:auto;padding:6px;font-weight:500;text-decoration:underline;color:var(--muted)}
-  details.faq summary{font-size:1.2rem}
+  details.faq summary{font-size:1rem}
+  details.faq summary:after{top:8px}
   .btn{min-height:46px;padding:12px 20px;font-size:1rem}
   .btn.small{min-height:40px;padding:8px 14px;font-size:.9rem}
   label{font-size:1rem}
@@ -184,7 +192,7 @@ details.faq p{margin:0 0 16px}
   .brand .mark,.brand .mark svg{width:32px;height:32px}
   .app{padding:20px 0 44px}
   .app-head{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:16px}
-  .app-title{font-size:2rem}
+  .app-title{font-size:1.6rem}
   .head-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
   .head-actions>*{height:44px;min-height:0}
   .head-actions .btn{height:44px;min-height:0}
@@ -193,7 +201,7 @@ details.faq p{margin:0 0 16px}
   .tabs{gap:8px}
   .tabs a{padding:10px 16px;font-size:.95rem}
   .stats{grid-template-columns:1fr 1fr;gap:12px}
-  .stat{font-size:2rem}
+  .stat{font-size:1.7rem}
   /* tables become cards */
   table.list,table.list tbody,table.list tr,table.list td{display:block;width:100%}
   table.list{background:transparent;border:0;overflow:visible}
