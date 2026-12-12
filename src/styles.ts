@@ -139,6 +139,13 @@ table.list tr:last-child td{border-bottom:0}
 .app-title{font-size:2.4rem;margin:0}
 .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 table.list td{overflow-wrap:anywhere}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+details.faq{border-bottom:1px solid var(--line);padding:4px 0}
+details.faq summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.35rem;padding:14px 32px 14px 0;position:relative}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:'+';position:absolute;right:4px;top:10px;font-family:var(--sans);font-size:1.5rem;color:var(--emerald-d)}
+details.faq[open] summary:after{content:'–'}
+details.faq p{margin:0 0 16px}
 /* phones */
 @media(max-width:640px){
   body{font-size:16.5px}
@@ -146,6 +153,26 @@ table.list td{overflow-wrap:anywhere}
   .section{padding:44px 0}
   .hero{padding:52px 0 60px}
   .card,.m-card{padding:18px}
+  h2{font-size:1.9rem}
+  h3{font-size:1.3rem}
+  .hero h1{font-size:2.3rem}
+  .hero p.lead{font-size:1.05rem}
+  .hero .hero-tagline{font-size:1.4rem}
+  .hero-ctas{flex-direction:column;gap:10px}
+  .hero-ctas .btn{width:100%}
+  .faiths{gap:8px}
+  .grid{gap:12px}
+  .steps .card{display:grid;grid-template-columns:44px 1fr;column-gap:6px;align-items:baseline;padding:16px}
+  .steps .step-n{font-size:2rem;grid-row:span 2;line-height:1}
+  .steps h3,.why h3{margin-bottom:4px}
+  .steps p,.why p{margin:0}
+  .why .card{padding:16px}
+  .plans .btn{width:100%}
+  .plans .price{font-size:2.2rem}
+  .share{flex-direction:column}
+  .share .btn{width:100%}
+  .share .btn.ghost{border:0;min-height:auto;padding:6px;font-weight:500;text-decoration:underline;color:var(--muted)}
+  details.faq summary{font-size:1.2rem}
   .btn{min-height:46px;padding:12px 20px;font-size:1rem}
   .btn.small{min-height:40px;padding:8px 14px;font-size:.9rem}
   label{font-size:1rem}

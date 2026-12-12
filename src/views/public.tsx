@@ -41,7 +41,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
           <p class="lead">
             A lasting memory page for your loved one: their life story, photos, voice and the dates the family remembers. Anyone can open it by scanning a QR code on a photo frame, tomb, kabar or remembrance card.
           </p>
-          <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <p class="hero-ctas">
             <a class="btn" href="/order">
               Order a memory page
             </a>
@@ -62,7 +62,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">How it works</div>
           <h2>Three simple steps</h2>
-          <div class="grid g3" style="margin-top:24px">
+          <div class="grid g3 steps" style="margin-top:24px">
             <div class="card">
               <div class="step-n">1</div>
               <h3>Tell us about them</h3>
@@ -86,7 +86,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">Why families do this</div>
           <h2>So the grandchildren know who they were.</h2>
-          <div class="grid g3" style="margin-top:24px">
+          <div class="grid g3 why" style="margin-top:24px">
             <div class="card">
               <h3>Children abroad</h3>
               <p class="muted">Many of us live far from home. One scan, from Dubai or London, and the whole family story is there.</p>
@@ -130,7 +130,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">Pricing</div>
           <h2>One payment. No yearly fees.</h2>
-          <div class="grid g3" style="margin-top:24px">
+          <div class="grid g3 plans" style="margin-top:24px">
             {PLANS.map((p) => (
               <div class={`card ${p.featured ? 'feature' : ''}`}>
                 {p.featured && <span class="badge green">Most chosen</span>}
@@ -155,16 +155,26 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap narrow">
           <div class="eyebrow">Questions</div>
           <h2>Frequently asked</h2>
-          <h3>Is it only for one religion?</h3>
-          <p class="muted">No. Each family chooses a Hindu, Christian, Muslim or no-religion style. Only the words and symbol change. Everything else is the same for everyone.</p>
-          <h3>Who can see the page?</h3>
-          <p class="muted">You choose: anyone with the QR or link (the default, hidden from Google), fully public, or private with a PIN.</p>
-          <h3>Can strangers post anything?</h3>
-          <p class="muted">Visitors can leave a memory or prayer. You choose whether messages appear at once or only after you approve them.</p>
-          <h3>How long will the page stay online?</h3>
-          <p class="muted">At least 25 years, and you can download a full copy any time.</p>
-          <h3>Do we need to install an app?</h3>
-          <p class="muted">No. The QR opens in any phone camera.</p>
+          <details class="faq">
+            <summary>Is it only for one religion?</summary>
+            <p class="muted">No. Each family chooses a Hindu, Christian, Muslim or no-religion style. Only the words and symbol change. Everything else is the same for everyone.</p>
+          </details>
+          <details class="faq">
+            <summary>Who can see the page?</summary>
+            <p class="muted">You choose: anyone with the QR or link (the default, hidden from Google), fully public, or private with a PIN.</p>
+          </details>
+          <details class="faq">
+            <summary>Can strangers post anything?</summary>
+            <p class="muted">Visitors can leave a memory or prayer. You choose whether messages appear at once or only after you approve them.</p>
+          </details>
+          <details class="faq">
+            <summary>How long will the page stay online?</summary>
+            <p class="muted">At least 25 years, and you can download a full copy any time.</p>
+          </details>
+          <details class="faq">
+            <summary>Do we need to install an app?</summary>
+            <p class="muted">No. The QR opens in any phone camera.</p>
+          </details>
           <p style="margin-top:26px">
             <a class="btn wa" href={wa}>
               Ask on WhatsApp
