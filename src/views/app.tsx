@@ -1,6 +1,7 @@
 import { FAITHS, fmtDate, parseJSON, type Memorial, type User } from '../lib'
 import { Flash } from './layout'
 import { LIGHT_MARK } from '../brand'
+import { planLabel } from './public'
 
 type Msg = { id: number; author_name: string; relation: string | null; body: string; status: string; created_at: string; memorial_id?: number; full_name?: string; slug?: string }
 type Photo = { id: number; r2_key: string; caption: string | null }
@@ -87,9 +88,9 @@ function AppHead({ title, user, right }: { title: string; user: User; right?: an
     <div class="app-head">
       <div>
         <div class="eyebrow">{user.role === 'admin' ? 'Admin' : 'Family'} · {user.name}</div>
-        <h1 style="font-size:2.4rem;margin:0">{title}</h1>
+        <h1 class="app-title">{title}</h1>
       </div>
-      <div class="actions">
+      <div class="actions head-actions">
         {right}
         <a class="btn small ghost" href="/account/password">
           Password
@@ -565,7 +566,7 @@ export function AdminOverview({ stats }: { stats: Record<string, number> }) {
     ['Open reports', String(stats.reports), '/admin/reports'],
   ]
   return (
-    <div class="grid g3">
+    <div class="grid stats">
       {items.map(([l, v, h]) => (
         <a class="card" href={h} style="text-decoration:none;color:inherit">
           <div class="stat">{v}</div>
@@ -755,7 +756,7 @@ export function AdminOrders({ orders }: { orders: Order[] }) {
               {o.deceased_name}
               {o.note && <div class="small muted" style="white-space:pre-wrap">{o.note}</div>}
             </td>
-            <td class="small">{o.plan}</td>
+            <td class="small">{planLabel(o.plan)}</td>
             <td>
               <form method="post" action={`/admin/orders/${o.id}`} class="actions">
                 <select name="status" style="width:auto;padding:6px 10px">

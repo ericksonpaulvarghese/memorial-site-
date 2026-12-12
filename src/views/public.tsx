@@ -1,30 +1,28 @@
 import { FAITHS, year, type Memorial } from '../lib'
 import { Flash } from './layout'
 
-export const PLANS = [
-  {
-    id: 'page',
-    name: 'Memory page',
-    price: '₹999',
-    note: 'one time',
-    items: ['Memory page with story, photos and timeline', 'QR code image for notice cards and WhatsApp', 'Family login to edit and approve messages', 'Kept online for at least 25 years'],
-  },
-  {
-    id: 'plaque',
-    name: 'Page + QR plaque',
-    price: '₹2,499',
-    note: 'one time',
-    featured: true,
-    items: ['Everything in Memory page', 'Steel or acrylic QR plaque for a photo frame, tomb or kabar', 'Delivered anywhere in Kerala', 'Help writing the life story'],
-  },
-  {
-    id: 'rites',
-    name: 'Remembrance pack',
-    price: '₹4,999',
-    note: 'one time',
-    items: ['Everything in Page + plaque', '100 printed QR cards for the 16th day, 40th or 41st day, or orma', 'We update the page for the first anniversary', 'Family space for more relatives later'],
-  },
+// One price: page + QR plate for one person or a couple. Each extra person on the same page is ₹2,500 more.
+export const BASE_PRICE = 4999
+export const EXTRA_PERSON = 2500
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
+export const PRICE_ITEMS = [
+  'Memory page with life story, photos and timeline',
+  'Steel or acrylic QR plate for a photo frame, tomb or kabar',
+  'QR code image for notice cards and WhatsApp',
+  'Family login to edit and approve messages',
+  'Help writing the life story',
+  'Kept online for at least 25 years',
 ]
+// Order form choices, by how many people the page is for.
+export const PLANS = [2, 3, 4, 5].map((n) => ({
+  id: `people-${n}`,
+  name: n === 2 ? 'One person or a couple' : `${n} people`,
+  price: inr(BASE_PRICE + Math.max(0, n - 2) * EXTRA_PERSON),
+}))
+export const planLabel = (id: string) => {
+  const p = PLANS.find((x) => x.id === id)
+  return p ? `${p.name} (${p.price})` : id
+}
 
 export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[]; wa: string }) {
   return (
@@ -33,7 +31,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">Memory pages · QR plaques · For every faith</div>
           <h1>
-            Keep their story
+            Keep their story{' '}
             <br />
             for the generations to come.
           </h1>
@@ -41,7 +39,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
           <p class="lead">
             A lasting memory page for your loved one: their life story, photos, voice and the dates the family remembers. Anyone can open it by scanning a QR code on a photo frame, tomb, kabar or remembrance card.
           </p>
-          <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <p class="hero-ctas">
             <a class="btn" href="/order">
               Order a memory page
             </a>
@@ -62,7 +60,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">How it works</div>
           <h2>Three simple steps</h2>
-          <div class="grid g3" style="margin-top:24px">
+          <div class="grid g3 steps" style="margin-top:24px">
             <div class="card">
               <div class="step-n">1</div>
               <h3>Tell us about them</h3>
@@ -86,7 +84,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">Why families do this</div>
           <h2>So the grandchildren know who they were.</h2>
-          <div class="grid g3" style="margin-top:24px">
+          <div class="grid g3 why" style="margin-top:24px">
             <div class="card">
               <h3>Children abroad</h3>
               <p class="muted">Many of us live far from home. One scan, from Dubai or London, and the whole family story is there.</p>
@@ -130,23 +128,21 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap">
           <div class="eyebrow">Pricing</div>
           <h2>One payment. No yearly fees.</h2>
-          <div class="grid g3" style="margin-top:24px">
-            {PLANS.map((p) => (
-              <div class={`card ${p.featured ? 'feature' : ''}`}>
-                {p.featured && <span class="badge green">Most chosen</span>}
-                <h3 style="margin-top:8px">{p.name}</h3>
-                <div class="price">{p.price}</div>
-                <div class="muted small">{p.note}</div>
-                <ul class="ticks">
-                  {p.items.map((i) => (
-                    <li>{i}</li>
-                  ))}
-                </ul>
-                <a class={`btn ${p.featured ? '' : 'dark'}`} href={`/order?plan=${p.id}`}>
-                  Order this
-                </a>
-              </div>
-            ))}
+          <div class="price-card card feature">
+            <span class="badge green">One person or a couple</span>
+            <div class="price">{inr(BASE_PRICE)}</div>
+            <div class="muted small">one time, memory page + QR plate included</div>
+            <ul class="ticks">
+              {PRICE_ITEMS.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+            <p class="extra">
+              <strong>+ {inr(EXTRA_PERSON)}</strong> for each extra person on the same page, for example grandparents or a whole family.
+            </p>
+            <a class="btn" href="/order">
+              Order a memory page
+            </a>
           </div>
         </div>
       </section>
@@ -155,16 +151,30 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
         <div class="wrap narrow">
           <div class="eyebrow">Questions</div>
           <h2>Frequently asked</h2>
-          <h3>Is it only for one religion?</h3>
-          <p class="muted">No. Each family chooses a Hindu, Christian, Muslim or no-religion style. Only the words and symbol change. Everything else is the same for everyone.</p>
-          <h3>Who can see the page?</h3>
-          <p class="muted">You choose: anyone with the QR or link (the default, hidden from Google), fully public, or private with a PIN.</p>
-          <h3>Can strangers post anything?</h3>
-          <p class="muted">Visitors can leave a memory or prayer. You choose whether messages appear at once or only after you approve them.</p>
-          <h3>How long will the page stay online?</h3>
-          <p class="muted">At least 25 years, and you can download a full copy any time.</p>
-          <h3>Do we need to install an app?</h3>
-          <p class="muted">No. The QR opens in any phone camera.</p>
+          <details class="faq">
+            <summary>Is it only for one religion?</summary>
+            <p class="muted">No. Each family chooses a Hindu, Christian, Muslim or no-religion style. Only the words and symbol change. Everything else is the same for everyone.</p>
+          </details>
+          <details class="faq">
+            <summary>Who can see the page?</summary>
+            <p class="muted">You choose: anyone with the QR or link (the default, hidden from Google), fully public, or private with a PIN.</p>
+          </details>
+          <details class="faq">
+            <summary>Can strangers post anything?</summary>
+            <p class="muted">Visitors can leave a memory or prayer. You choose whether messages appear at once or only after you approve them.</p>
+          </details>
+          <details class="faq">
+            <summary>How much does it cost?</summary>
+            <p class="muted">{inr(BASE_PRICE)} for one person or a couple, including the QR plate. Each extra person on the same page is {inr(EXTRA_PERSON)} more. One payment, no yearly fees.</p>
+          </details>
+          <details class="faq">
+            <summary>How long will the page stay online?</summary>
+            <p class="muted">At least 25 years, and you can download a full copy any time.</p>
+          </details>
+          <details class="faq">
+            <summary>Do we need to install an app?</summary>
+            <p class="muted">No. The QR opens in any phone camera.</p>
+          </details>
           <p style="margin-top:26px">
             <a class="btn wa" href={wa}>
               Ask on WhatsApp
@@ -221,7 +231,7 @@ export function OrderPage({ plan, ok, err, wa }: { plan?: string; ok?: boolean; 
                 <input name="deceased_name" maxlength={120} />
               </label>
               <label>
-                Plan
+                Who is the page for? <span class="hint">price includes the QR plate</span>
                 <select name="plan">
                   {PLANS.map((p) => (
                     <option value={p.id} selected={p.id === plan}>
