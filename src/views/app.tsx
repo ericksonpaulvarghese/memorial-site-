@@ -1,6 +1,7 @@
 import { FAITHS, fmtDate, parseJSON, type Memorial, type User } from '../lib'
 import { Flash } from './layout'
 import { LIGHT_MARK } from '../brand'
+import { planLabel } from './public'
 
 type Msg = { id: number; author_name: string; relation: string | null; body: string; status: string; created_at: string; memorial_id?: number; full_name?: string; slug?: string }
 type Photo = { id: number; r2_key: string; caption: string | null }
@@ -755,7 +756,7 @@ export function AdminOrders({ orders }: { orders: Order[] }) {
               {o.deceased_name}
               {o.note && <div class="small muted" style="white-space:pre-wrap">{o.note}</div>}
             </td>
-            <td class="small">{o.plan}</td>
+            <td class="small">{planLabel(o.plan)}</td>
             <td>
               <form method="post" action={`/admin/orders/${o.id}`} class="actions">
                 <select name="status" style="width:auto;padding:6px 10px">

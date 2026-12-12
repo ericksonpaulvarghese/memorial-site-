@@ -146,6 +146,9 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary:after{content:'+';position:absolute;right:4px;top:10px;font-family:var(--sans);font-size:1.5rem;color:var(--emerald-d)}
 details.faq[open] summary:after{content:'–'}
 details.faq p{margin:0 0 16px}
+.price-card{max-width:520px;margin:24px auto 0}
+.price-card .extra{background:var(--cream-2);border-radius:10px;padding:12px 14px;margin:6px 0 18px}
+.price-card .btn{width:100%}
 /* phones */
 @media(max-width:640px){
   body{font-size:15.5px;line-height:1.6}

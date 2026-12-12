@@ -29,7 +29,7 @@ import { ensureSchema } from './schema'
 import { notifyAdmin } from './notify'
 import { FAVICON_SVG, APPLE_ICON_B64, OG_JPG_B64 } from './brand'
 import { Layout } from './views/layout'
-import { Home, OrderPage, PLANS, PrivacyPage, TermsPage } from './views/public'
+import { Home, OrderPage, PLANS, PrivacyPage, TermsPage, planLabel } from './views/public'
 import { MemorialPage, PinPage, ReportPage } from './views/memorial'
 import {
   AdminMemorials,
@@ -142,7 +142,7 @@ app.post('/order', async (c) => {
   if (str(f.website)) return c.redirect('/order?ok=1') // honeypot
   const name = str(f.name, 100)
   const phone = str(f.phone, 20)
-  const plan = PLANS.some((p) => p.id === f.plan) ? String(f.plan) : 'page'
+  const plan = PLANS.some((p) => p.id === f.plan) ? String(f.plan) : PLANS[0].id
   if (!name || phone.replace(/\D/g, '').length < 8) return page(c, <OrderPage plan={plan} err="Please give your name and a valid WhatsApp number." wa={wa(c)} />, { title: 'Order' })
   await c.env.DB.prepare('INSERT INTO orders (name, phone, email, country, plan, deceased_name, note) VALUES (?,?,?,?,?,?,?)')
     .bind(name, phone, str(f.email, 120) || null, str(f.country, 60) || null, plan, str(f.deceased_name, 120) || null, str(f.note, 2000) || null)
@@ -152,7 +152,7 @@ app.post('/order', async (c) => {
     ['WhatsApp', phone],
     ['Email', str(f.email, 120)],
     ['Country', str(f.country, 60)],
-    ['Plan', PLANS.find((p) => p.id === plan)?.name ?? plan],
+    ['Plan', planLabel(plan)],
     ['For (loved one)', str(f.deceased_name, 120)],
     ['Note', str(f.note, 2000)],
   ], `${origin(c)}/admin/orders`)
