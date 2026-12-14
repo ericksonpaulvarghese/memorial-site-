@@ -115,7 +115,7 @@ export function Home({ brand, samples, wa }: { brand: string; samples: Memorial[
                   {year(m.birth_date)} – {year(m.death_date)} · {m.native_place}
                 </p>
                 <p class="small">{m.tagline}</p>
-                <span class="small" style="color:var(--emerald-d);font-weight:600">
+                <span class="small" style="color:var(--rose-d);font-weight:600">
                   Open page →
                 </span>
               </a>
