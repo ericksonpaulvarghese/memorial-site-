@@ -445,7 +445,7 @@ export function Editor({
               <div class="small muted">{url.replace(/^https?:\/\//, '')}</div>
               <div class="qr-brand">
                 <span dangerouslySetInnerHTML={{ __html: LIGHT_MARK }} />
-                <span>forever</span>
+                <span>Forever</span>
                 <small>by ZELFX</small>
               </div>
             </div>

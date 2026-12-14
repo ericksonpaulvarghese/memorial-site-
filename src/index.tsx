@@ -93,7 +93,7 @@ async function editableMemorial(c: Ctx): Promise<{ user: User; m: Memorial } | R
 }
 
 function qrSvg(url: string, size = 512) {
-  return new QRCode({ content: url, padding: 2, width: size, height: size, color: '#0C1B16', background: '#FFFFFF', ecl: 'M', join: true, container: 'svg-viewbox' }).svg() as string
+  return new QRCode({ content: url, padding: 2, width: size, height: size, color: '#4A2338', background: '#FFFFFF', ecl: 'M', join: true, container: 'svg-viewbox' }).svg() as string
 }
 
 async function uniqueSlug(c: Ctx, name: string) {
@@ -678,7 +678,7 @@ app.onError((err, c) => {
   console.error('Request failed', c.req.method, c.req.path, err)
   const hint = !c.env.DB ? 'The database is not connected (DB binding missing).' : !c.env.PHOTOS ? 'Photo storage is not connected (PHOTOS binding missing).' : ''
   return c.html(
-    `<!doctype html><meta name="viewport" content="width=device-width"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><body style="font-family:system-ui;background:#F5F2EA;color:#0C1B16;padding:40px"><h1>Something went wrong</h1><p>Please try again in a minute.</p><p style="color:#5B6B63;font-size:14px">${hint} Ref: ${new Date().toISOString()}</p></body>`,
+    `<!doctype html><meta name="viewport" content="width=device-width"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><body style="font-family:system-ui;background:#F6F0EC;color:#4A2338;padding:40px"><h1>Something went wrong</h1><p>Please try again in a minute.</p><p style="color:#6B5560;font-size:14px">${hint} Ref: ${new Date().toISOString()}</p></body>`,
     500
   )
 })
